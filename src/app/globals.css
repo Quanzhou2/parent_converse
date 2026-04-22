@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Quiet, warm, paper-like palette. No loud accents. */
+    --background: 36 30% 98%;
+    --foreground: 30 10% 18%;
+
+    --card: 36 30% 99%;
+    --card-foreground: 30 10% 18%;
+
+    --popover: 36 30% 99%;
+    --popover-foreground: 30 10% 18%;
+
+    --primary: 30 20% 20%;
+    --primary-foreground: 36 30% 98%;
+
+    --muted: 30 10% 94%;
+    --muted-foreground: 30 6% 42%;
+
+    --accent: 30 10% 92%;
+    --accent-foreground: 30 10% 18%;
+
+    --destructive: 0 65% 48%;
+    --destructive-foreground: 36 30% 98%;
+
+    --border: 30 10% 88%;
+    --input: 30 10% 85%;
+    --ring: 30 20% 35%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern" 1;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
